@@ -2,9 +2,6 @@
    :target: https://github.com/morepath/more.content_security/actions?workflow=CI
    :alt: CI Status
 
-.. image:: https://coveralls.io/repos/github/morepath/more.content_security/badge.svg?branch=master
-    :target: https://coveralls.io/github/morepath/more.content_security?branch=master
-
 .. image:: https://img.shields.io/pypi/v/more.content_security.svg
   :target: https://pypi.org/project/more.content_security/
 
@@ -119,7 +116,7 @@ more.content_security follows PEP8 as close as possible. To test for it run::
 
     tox -e pep8
 
-more.content_security uses `Semantic Versioning <http://semver.org/>`_
+more.content_security uses `Semantic Versioning <https://semver.org/>`_
 
 License
 -------
