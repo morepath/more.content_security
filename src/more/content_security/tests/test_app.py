@@ -72,6 +72,24 @@ def test_content_security_defaults_may_be_extended() -> None:
     )
 
 
+def test_content_security_policy_can_be_replaced() -> None:
+    class App(ContentSecurityApp):
+        pass
+
+    @App.path(path="/")
+    class Model:
+        pass
+
+    @App.view(model=Model)
+    def default(self: Model, request: ContentSecurityRequest) -> str:
+        request.content_security_policy = ContentSecurityPolicy(default_src={SELF})
+        return "view"
+
+    response = Client(App()).get("/")
+
+    assert response.headers["Content-Security-Policy"] == "default-src 'self'"
+
+
 def test_content_security_nonce() -> None:
     class App(ContentSecurityApp):
         pass
