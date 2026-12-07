@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import base64
 import os
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Literal, cast
 
 from more.content_security.policy import ContentSecurityPolicy
 from morepath import App
@@ -47,11 +47,12 @@ class ContentSecurityRequest(Request[_AppT]):
         """
 
         if not hasattr(self, "_content_security_policy"):
-            self._content_security_policy = (
-                self.app.settings.content_security_policy.default.copy()
+            self._content_security_policy = cast(
+                "ContentSecurityPolicy",
+                self.app.settings.content_security_policy.default.copy(),
             )
 
-        return self._content_security_policy  # type: ignore[no-any-return]
+        return self._content_security_policy
 
     @content_security_policy.setter
     def content_security_policy(self, policy: ContentSecurityPolicy) -> None:
@@ -127,7 +128,7 @@ def content_security_policy_tween_factory(
 
         if hasattr(request, "_content_security_policy"):
             # a custom security policy is used
-            policy = request._content_security_policy
+            policy = request._content_security_policy  # pyright: ignore[reportPrivateUsage]
         else:
             # the default policy is used
             policy = policy_settings.default
