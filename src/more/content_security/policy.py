@@ -187,7 +187,7 @@ class ContentSecurityPolicy:
 
     @property
     def directives(self) -> Generator[Directive[Any]]:
-        for name, value in inspect.getmembers(self.__class__, is_directive):
+        for _name, value in inspect.getmembers(self.__class__, is_directive):
             yield value
 
     @property
