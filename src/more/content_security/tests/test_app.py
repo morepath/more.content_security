@@ -3,10 +3,9 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
 
-from more.content_security import ContentSecurityApp
-from more.content_security import ContentSecurityPolicy
-from more.content_security import SELF
 from webtest import TestApp as Client
+
+from more.content_security import SELF, ContentSecurityApp, ContentSecurityPolicy
 
 if TYPE_CHECKING:
     from more.content_security.core import ContentSecurityRequest
