@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 import inspect
-
 from copy import deepcopy
 from typing import TYPE_CHECKING, Any, Generic, TypeGuard, TypeVar, overload
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
-    from typing_extensions import Self
+    from typing import Self
 
     from webob.response import Response as BaseResponse
 

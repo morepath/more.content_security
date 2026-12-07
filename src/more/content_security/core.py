@@ -4,9 +4,9 @@ import base64
 import os
 from typing import TYPE_CHECKING, Literal
 
+from more.content_security.policy import ContentSecurityPolicy
 from morepath import App
 from morepath.request import Request
-from more.content_security.policy import ContentSecurityPolicy
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -105,9 +105,9 @@ def default_policy() -> ContentSecurityPolicy:
 
 
 @ContentSecurityApp.setting("content_security_policy", "apply_policy")
-def default_policy_apply_factory() -> (
-    Callable[[ContentSecurityPolicy, Request, BaseResponse], None]
-):
+def default_policy_apply_factory() -> Callable[
+    [ContentSecurityPolicy, Request, BaseResponse], None
+]:
     def apply_policy(
         policy: ContentSecurityPolicy, request: Request, response: BaseResponse
     ) -> None:
